@@ -16,29 +16,41 @@ export type AdditionalExperience = {
   company: string;
   title: string;
   city: string;
-  description: string;
+  startDate: string;
+  endDate: string;
+  duration: string;
+  durationShort: string;
+  highlights: string[];
 };
 
-// Earlier roles shown on the home-page timeline. They remain separate from the
-// résumé's focused experience list, but round out the work recorded on LinkedIn.
+// Earlier roles shown in the home-page timeline. They remain separate from the
+// résumé's focused experience list, but use the same expandable presentation.
 export const additionalExperience: AdditionalExperience[] = [
   {
-    company: 'Bitcoin Well',
-    title: 'Junior Software Engineer',
-    city: 'Edmonton, AB',
-    description: 'Early software engineering role at Bitcoin Well before moving into the current Full Stack Software Engineer position.',
-  },
-  {
     company: 'University of Alberta',
-    title: 'Full Stack Developer & Research Assistant (Contract)',
+    title: 'Web Developer and Research Assistant',
     city: 'Edmonton, AB',
-    description: 'Combined full-stack development with research support in a university environment.',
+    startDate: 'Sep. 2021',
+    endDate: 'Sep. 2022',
+    duration: '1 year 1 month',
+    durationShort: '1y 1m',
+    highlights: [
+      'Delivered full-stack development work in a university research environment.',
+      'Supported research work alongside hands-on software implementation.',
+    ],
   },
   {
     company: "Captain's Pizza",
-    title: 'Full Stack Developer (Contract)',
-    city: 'Edmonton, AB',
-    description: 'Delivered contract web-development work for a local business.',
+    title: 'Web Developer (Contract)',
+    city: 'Blairmore, AB',
+    startDate: 'Mar. 2018',
+    endDate: 'Aug. 2020',
+    duration: '2 years 6 months',
+    durationShort: '2y 6m',
+    highlights: [
+      'Delivered contract web-development work for a local business.',
+      'Built and refined a practical web presence around the business’s needs.',
+    ],
   },
 ];
 

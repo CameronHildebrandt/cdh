@@ -10,6 +10,7 @@ const projects = defineCollection({
     order: z.number().default(999),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    hidden: z.boolean().default(false),
     projectType: z.string().default("Selected work"),
     technologies: z.array(z.string()),
     links: z
