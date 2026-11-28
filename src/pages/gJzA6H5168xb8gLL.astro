@@ -22,6 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h2>Privacy-preserving agent-to-agent collaboration</h2>
           <p>I proposed this architectural direction and led the higher-level design work: discussing implementation options and their trade-offs with stakeholders, and defining a trust boundary for sensitive internal data. The approach uses a locally hosted research agent to work with protected sources, while other agents receive only narrowly scoped answers or tools. It lets engineers benefit from frontier models without manually copying, anonymizing, and sanitizing production context each time, while keeping PII and production data inside the appropriate boundary.</p>
         </section>
+        <hr />
         <p>I care less about adding AI for its own sake than building systems that are genuinely useful, observable, and safe enough to trust.</p>
       </div>
     </div>
@@ -67,24 +68,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--muted);
     display: grid;
     font-size: clamp(1rem, 1.4vw, 1.12rem);
+    font-weight: 400;
     gap: 1.15rem;
     max-width: 45rem;
   }
 
   .genai-note__copy p {
-    margin: -.76rem 0;
+    margin: 0;
   }
 
   .genai-note__copy section {
     display: grid;
-    gap: .6rem;
+    gap: 5px;
+    padding: 0;
+  }
+
+  .genai-note__copy section + section {
+    border-top: 1px solid var(--line);
+    margin-top: calc(15px - 1.15rem);
+    padding-top: 15px;
   }
 
   .genai-note__copy hr {
     background: var(--line);
     border: 0;
     height: 1px;
-    margin: 0;
+    margin: calc(15px - 1.15rem) 0;
     width: 100%;
   }
 
@@ -93,11 +102,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: 1rem;
     font-weight: 400;
     margin: 0;
-  }
-
-  .genai-note__copy p:last-child {
-    color: var(--text);
-    font-weight: 600;
   }
 
   @media (max-width: 760px) {
