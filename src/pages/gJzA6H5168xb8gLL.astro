@@ -13,6 +13,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h1 id="genai-note-title">Building AI workflows people can trust.</h1>
       <div class="genai-note__copy">
         <p>Most of my GenAI work is internal because it touches security-sensitive engineering and production data, but I can share the practical shape of it.</p>
+        <hr />
         <section>
           <h2>AI-driven security audit pipeline</h2>
           <p>I owned this project end-to-end: from identifying the opportunity and defining the approach, through planning, implementation, testing, and daily use. The pipeline reviews proposed changes for security issues before release and monitors deployed systems for newly introduced dependency or supply-chain risk. Recently, it caught both unnecessary reCAPTCHA friction and an uncovered password-reset bypass before the changes reached production.</p>
@@ -66,7 +67,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--muted);
     display: grid;
     font-size: clamp(1rem, 1.4vw, 1.12rem);
-    gap: 2rem;
+    gap: 1.15rem;
     max-width: 45rem;
   }
 
@@ -79,9 +80,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     gap: .6rem;
   }
 
+  .genai-note__copy hr {
+    background: var(--line);
+    border: 0;
+    height: 1px;
+    margin: 0;
+    width: 100%;
+  }
+
   .genai-note__copy h2 {
     color: var(--text);
     font-size: 1rem;
+    font-weight: 500;
     margin: 0;
   }
 
