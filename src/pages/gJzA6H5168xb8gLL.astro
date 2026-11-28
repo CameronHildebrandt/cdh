@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="GenAI experience — Cameron Hildebrandt"
+  description="A brief summary of practical GenAI engineering work."
+  robots="noindex, nofollow, noarchive, nosnippet"
+>
+  <article class="genai-note" aria-labelledby="genai-note-title">
+    <div class="genai-note__card">
+      <p class="genai-note__eyebrow">Practical GenAI experience</p>
+      <h1 id="genai-note-title">Building AI workflows people can trust.</h1>
+      <div class="genai-note__copy">
+        <p>Most of my GenAI work is internal because it touches security-sensitive engineering and production data, but I can share the practical shape of it.</p>
+        <p>At Bitcoin Well, I helped design and build an agentic engineering workflow used across implementation, debugging, review, and QA. A key challenge was letting engineers benefit from frontier models without manually copying, anonymizing, and sanitizing production context every time. I defined a private research-agent boundary: a locally hosted model can safely work with sensitive internal sources, while other agents receive only narrowly scoped answers or tools. That preserves useful context without exposing PII or production data outside the trust boundary.</p>
+        <p>I also led the definition, implementation, and testing of an AI-driven security audit pipeline. It reviews proposed changes for security issues before release and monitors deployed systems for newly introduced dependency or supply-chain risk. Recently, it caught both unnecessary reCAPTCHA friction and an uncovered password-reset bypass before the changes reached production.</p>
+        <p>I care less about adding AI for its own sake than building systems that are genuinely useful, observable, and safe enough to trust.</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .genai-note {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 3rem clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .genai-note__card {
+    background:
+      linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 88%, transparent), var(--surface)),
+      radial-gradient(circle at 16% 0%, rgba(234, 63, 237, .14), transparent 36%);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    border-radius: 1.5rem;
+    box-shadow: 0 2rem 6rem rgba(0, 0, 0, .22);
+    max-width: 55rem;
+    padding: clamp(1.8rem, 5vw, 4rem);
+  }
+
+  .genai-note__eyebrow {
+    color: var(--accent);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    margin: 0 0 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .genai-note h1 {
+    font-size: clamp(2.6rem, 6vw, 5.2rem);
+    margin: 0 0 2.2rem;
+    max-width: 10ch;
+  }
+
+  .genai-note__copy {
+    color: var(--muted);
+    display: grid;
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    gap: 2rem;
+    max-width: 45rem;
+  }
+
+  .genai-note__copy p {
+    margin: 0;
+  }
+
+  .genai-note__copy p:last-child {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .genai-note {
+      align-items: flex-start;
+      min-height: calc(100svh - 4.25rem);
+      padding: 2rem 1.25rem 4rem;
+    }
+  }
+</style>

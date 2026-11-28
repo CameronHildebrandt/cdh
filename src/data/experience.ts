@@ -12,6 +12,36 @@ export type Experience = {
   highlights: string[];
 };
 
+export type AdditionalExperience = {
+  company: string;
+  title: string;
+  city: string;
+  description: string;
+};
+
+// Earlier roles shown on the home-page timeline. They remain separate from the
+// résumé's focused experience list, but round out the work recorded on LinkedIn.
+export const additionalExperience: AdditionalExperience[] = [
+  {
+    company: 'Bitcoin Well',
+    title: 'Junior Software Engineer',
+    city: 'Edmonton, AB',
+    description: 'Early software engineering role at Bitcoin Well before moving into the current Full Stack Software Engineer position.',
+  },
+  {
+    company: 'University of Alberta',
+    title: 'Full Stack Developer & Research Assistant (Contract)',
+    city: 'Edmonton, AB',
+    description: 'Combined full-stack development with research support in a university environment.',
+  },
+  {
+    company: "Captain's Pizza",
+    title: 'Full Stack Developer (Contract)',
+    city: 'Edmonton, AB',
+    description: 'Delivered contract web-development work for a local business.',
+  },
+];
+
 function toPlainText(value: string) {
   return value
     .replace(/\\\$/g, '__RESUME_DOLLAR__')

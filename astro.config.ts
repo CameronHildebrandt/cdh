@@ -13,6 +13,6 @@ export default defineConfig({
       entrypoint: 'astro/assets/services/sharp',
     },
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/gJzA6H5168xb8gLL/') })],
   vite: { plugins: [tailwindcss()] },
 });

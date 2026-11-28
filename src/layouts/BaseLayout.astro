@@ -4,8 +4,8 @@ import Sidebar from '../components/Sidebar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import AmbientBackground from '../components/AmbientBackground.astro';
 import { Clipboard } from 'lucide-astro';
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; robots?: string; }
+const { title, description, robots = 'index, follow' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://cameronhildebrandt.dev');
 const socialImage = new URL('/social-preview.png', canonical);
 ---
@@ -15,7 +15,7 @@ const socialImage = new URL('/social-preview.png', canonical);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

@@ -1,5 +1,6 @@
 ---
 import { experience } from '../data/experience';
+import resumeData from '../data/resume-data.json';
 ---
 <article class="resume-render" aria-label="Cameron Hildebrandt résumé">
   <header class="resume-render__header">
@@ -8,7 +9,7 @@ import { experience } from '../data/experience';
     <p><a href="https://chil.dev"><span class="resume-render__domain">chil.dev</span></a> · <a href="https://chil.dev/linkedin"><span class="resume-render__domain">chil.dev</span>/LinkedIn</a> · <a href="https://chil.dev/github"><span class="resume-render__domain">chil.dev</span>/GitHub</a></p>
   </header>
 
-  <section><h3>Summary</h3><p>Software engineer with 7+ years of experience designing and building financial systems and full-stack products, including 4+ years of technical leadership. BSc (Honours) in Computing Science, specializing in machine learning.</p></section>
+  <section><h3>Summary</h3><p>{resumeData.summary}</p></section>
 
   <section><h3>Experience</h3>
     {experience.map((item) => <div class="resume-entry"><div class="resume-entry__heading"><strong>{item.title}</strong><span>{item.durationShort && `${item.durationShort} · `}{item.startDate} - {item.endDate}</span></div><p><em>{item.company}{item.city && ` - ${item.city}`}</em></p><ul>{item.highlights.map((highlight) => <li>{highlight}</li>)}</ul></div>)}

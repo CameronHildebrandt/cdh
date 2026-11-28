@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /gJzA6H5168xb8gLL/
 
 Sitemap: https://cameronhildebrandt.dev/sitemap-index.xml

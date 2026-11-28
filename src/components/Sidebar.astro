@@ -38,7 +38,9 @@ const nav = [
 
   const updateIndicator = () => {
     const activeLink = document.querySelector<HTMLAnchorElement>('.sidebar .nav-link.is-active');
-    if (!desktopNavigation || !activeLink) return;
+    if (!desktopNavigation) return;
+    desktopNavigation.classList.toggle('has-active-link', Boolean(activeLink));
+    if (!activeLink) return;
     const navigationTop = desktopNavigation.getBoundingClientRect().top;
     const { top, height } = activeLink.getBoundingClientRect();
     desktopNavigation.style.setProperty('--active-indicator-offset', `${top - navigationTop + (height - 17.6) / 2}px`);
