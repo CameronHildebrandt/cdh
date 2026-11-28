@@ -5,16 +5,18 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dataPath = resolve(root, 'src/data/resume-data.json');
+const option = (name) => process.argv.find((argument) => argument.startsWith(`--${name}=`))?.slice(name.length + 3);
+const dataPath = resolve(root, option('data') ?? 'src/data/resume-data.json');
 const previewDirectory = resolve(root, 'resume-tmp');
 const publish = process.argv.includes('--publish');
-const outputPath = resolve(previewDirectory, 'resume.tex');
+const skillsFirst = process.argv.includes('--skills-first');
+const outputPath = resolve(root, option('output') ?? 'resume-tmp/resume.tex');
 const publishPath = resolve(root, 'src/data/resume.tex');
 const selectAll = process.argv.includes('--all') || !process.stdin.isTTY;
 const readline = selectAll ? null : createInterface({ input: process.stdin, output: process.stdout });
 
 const data = JSON.parse(await readFile(dataPath, 'utf8'));
-const allIndexes = (items) => items.map((_, index) => index);
+const allIndexes = (items) => Array.from({ length: items.length }, (_, index) => index);
 const texEscapes = {
   '\\': '\\textbackslash{}', '&': '\\&', '%': '\\%', '$': '\\$', '#': '\\#',
   '_': '\\_', '{': '\\{', '}': '\\}', '→': '$\\rightarrow$',
@@ -127,7 +129,7 @@ ${items.map(toTex).join(', ')}`).join('\n\n')}`
     \enspace$\cdot$\enspace
     \href{mailto:${contact.email}}{${toTex(contact.email)}}
     \\[2pt]
-    \href{https://chil.dev}{\textcolor{gray}{chil.dev}}
+    \href{https://chil.dev}{chil.dev}
     \enspace$\cdot$\enspace
     \href{https://chil.dev/linkedin}{\textcolor{gray}{chil.dev}/LinkedIn}
     \enspace$\cdot$\enspace
@@ -140,11 +142,7 @@ ${items.map(toTex).join(', ')}`).join('\n\n')}`
 
 ${toTex(summary)}
 
-\section{Experience}
-
-${experiences.map(renderExperience).join('\n\n')}
-
-${renderedSkills}
+${skillsFirst ? `${renderedSkills}\n\n\\section{Experience}\n\n${experiences.map(renderExperience).join('\n\n')}` : `\\section{Experience}\n\n${experiences.map(renderExperience).join('\n\n')}\n\n${renderedSkills}`}
 
 \section{Education}
 

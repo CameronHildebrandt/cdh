@@ -1,7 +1,38 @@
 node_modules/
 dist/
 .astro/
-resume-tmp/
-cover-letter-tmp/
-work/
 .DS_Store
+
+# Generated and private local workspaces.
+/output/
+/outputs/
+/applications/
+/tmp/
+/work/
+/resume-tmp/
+/cover-letter-tmp/
+
+# Private application materials, including tailored resumes and cover letters.
+/src/data/resumes/
+/src/data/cover-letters/
+/scripts/application-backup-icloud-readme.md
+/scripts/com.chil.application-backup.plist
+/scripts/sync-application-backups.sh
+
+# Personal trackers and spreadsheet exports.
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.numbers
+*.ods
+
+# Local secrets, certificates, and editor state.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileconfig
