@@ -13,8 +13,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h1 id="genai-note-title">Building AI workflows people can trust.</h1>
       <div class="genai-note__copy">
         <p>Most of my GenAI work is internal because it touches security-sensitive engineering and production data, but I can share the practical shape of it.</p>
-        <p>At Bitcoin Well, I helped design and build an agentic engineering workflow used across implementation, debugging, review, and QA. A key challenge was letting engineers benefit from frontier models without manually copying, anonymizing, and sanitizing production context every time. I defined a private research-agent boundary: a locally hosted model can safely work with sensitive internal sources, while other agents receive only narrowly scoped answers or tools. That preserves useful context without exposing PII or production data outside the trust boundary.</p>
-        <p>I also led the definition, implementation, and testing of an AI-driven security audit pipeline. It reviews proposed changes for security issues before release and monitors deployed systems for newly introduced dependency or supply-chain risk. Recently, it caught both unnecessary reCAPTCHA friction and an uncovered password-reset bypass before the changes reached production.</p>
+        <section>
+          <h2>AI-driven security audit pipeline</h2>
+          <p>I owned this project end-to-end: from identifying the opportunity and defining the approach, through planning, implementation, testing, and daily use. The pipeline reviews proposed changes for security issues before release and monitors deployed systems for newly introduced dependency or supply-chain risk. Recently, it caught both unnecessary reCAPTCHA friction and an uncovered password-reset bypass before the changes reached production.</p>
+        </section>
+        <section>
+          <h2>Privacy-preserving agent-to-agent collaboration</h2>
+          <p>I proposed this architectural direction and led the higher-level design work: discussing implementation options and their trade-offs with stakeholders, and defining a trust boundary for sensitive internal data. The approach uses a locally hosted research agent to work with protected sources, while other agents receive only narrowly scoped answers or tools. It lets engineers benefit from frontier models without manually copying, anonymizing, and sanitizing production context each time, while keeping PII and production data inside the appropriate boundary.</p>
+        </section>
         <p>I care less about adding AI for its own sake than building systems that are genuinely useful, observable, and safe enough to trust.</p>
       </div>
     </div>
@@ -65,6 +71,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .genai-note__copy p {
+    margin: 0;
+  }
+
+  .genai-note__copy section {
+    display: grid;
+    gap: .6rem;
+  }
+
+  .genai-note__copy h2 {
+    color: var(--text);
+    font-size: 1rem;
     margin: 0;
   }
 
